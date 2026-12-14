@@ -1,0 +1,45 @@
+{
+  "default": {
+    "blink_l": 0, "blink_r": 0, "eye_smile": 0.5, "look_x": 0.5, "look_y": 0.5,
+    "smile": 0.38, "frown": 0, "smirk": 0, "puff": 0,
+    "jaw_open": 0.22, "mouth_o": 0, "tongue": 0.35, "pout": 0, "wail": 0, "tongue_out": 0,
+    "brow_l": 0, "brow_r": 0, "brow_tilt_l": 0.5, "brow_tilt_r": 0.5,
+    "brow_height_l": 0.5, "brow_height_r": 0.5, "brow_arch": 0.5,
+    "blush": 0, "tear": 0, "wide": 0, "gleam": 0.39,
+    "squeeze": 0, "stars": 0, "hearts": 0, "spin": 0,
+    "rivers": 0, "sweat": 0, "stress": 0
+  },
+  "closed": {"jaw_open": 0, "tongue": 0},
+  "open": {"blink_r": 1, "eye_smile": 1, "jaw_open": 0.82, "smile": 1, "tongue": 0.65},
+  "half": {"blink_l": 0.54, "blink_r": 1, "eye_smile": 0, "mouth_o": 1, "jaw_open": 0.43},
+
+  "laugh": {"blink_l":1, "blink_r":1, "eye_smile":1, "smile":1, "jaw_open":1, "tongue":1, "blush":0.38, "puff":0.39},
+  "squeeze": {"squeeze":1, "smile":0.91, "jaw_open":0.38, "tongue":0.88, "puff":0.75, "blush":0.56},
+  "wink": {"tongue_out":1, "blink_r":1, "eye_smile":1, "smile":1, "jaw_open":0.59, "tongue":1, "blush":0.3, "look_x":0.96},
+  "stars": {"stars":1, "wide":1, "gleam":0, "jaw_open":0.72, "smile":1, "tongue":0.98, "look_y":0.92, "blush":0.28},
+
+  "bashful": {"blush":1, "look_x":0, "look_y":0.04, "jaw_open":0, "smile":0.29, "puff":0.36, "blink_l":0.08, "blink_r":0.08},
+  "love": {"hearts":1, "jaw_open":0.47, "smile":0.97, "tongue":0.84, "blush":0.83},
+  "proud": {"blink_l":1, "blink_r":1, "eye_smile":0.02, "jaw_open":0, "smile":0.94, "smirk":0.57, "puff":0.75, "blush":0.22},
+  "sly": {"blink_l":0.51, "blink_r":0.49, "look_x":1, "eye_smile":0.32, "brow_l":1, "brow_r":1, "brow_tilt_l":0.88, "brow_tilt_r":0.81, "brow_height_l":0.29, "brow_height_r":0.44, "jaw_open":0, "smile":1, "smirk":1},
+  "sleepy": {"blink_l":1, "blink_r":1, "eye_smile":0.14, "mouth_o":1, "jaw_open":0.03, "tongue":0, "blush":0.14},
+
+  "surprise": {"wide":0.75, "gleam":0.58, "brow_l":0.91, "brow_r":0.91, "brow_height_l":0.88, "brow_height_r":0.88, "brow_arch":0.88, "look_y":0.88, "mouth_o":1, "jaw_open":0.34, "tongue":0.52},
+  "omg": {"sweat":1, "wide":1, "gleam":0.66, "look_y":1, "brow_l":1, "brow_r":1, "brow_height_l":1, "brow_height_r":1, "brow_arch":1, "mouth_o":1, "jaw_open":1, "tongue":0.8},
+  "puzzled": {"pout":1, "look_x":0.1, "look_y":0.69, "blink_r":0.46, "brow_l":1, "brow_r":1, "brow_tilt_l":0.17, "brow_tilt_r":0.84, "brow_height_l":1, "brow_height_r":0.27, "brow_arch":0.97, "frown":0.82, "smirk":0.71, "jaw_open":0},
+  "awkward": {"sweat":1, "look_x":0, "look_y":0.39, "blink_l":0.17, "blink_r":0.28, "brow_l":0.86, "brow_r":0.9, "brow_tilt_l":0.12, "brow_tilt_r":0.12, "brow_height_l":0.53, "brow_height_r":0.38, "jaw_open":0, "smile":0.66, "smirk":0.95},
+  "dizzy": {"spin":1, "jaw_open":0.34, "mouth_o":1, "tongue":0.76, "puff":0.22},
+
+  "please": {"wide":0.86, "gleam":1, "tear":1, "look_y":1, "brow_l":0.96, "brow_r":0.96, "brow_tilt_l":0, "brow_tilt_r":0, "brow_height_l":0.8, "brow_height_r":0.8, "brow_arch":0.23, "jaw_open":0, "smile":0, "puff":0.4, "blush":0.5},
+  "bawl": {"wail":1, "rivers":1, "blink_l":1, "blink_r":1, "eye_smile":0, "brow_l":1, "brow_r":1, "brow_tilt_l":0, "brow_tilt_r":0, "brow_height_l":0.23, "brow_height_r":0.23, "brow_arch":0.21, "frown":1, "jaw_open":1, "tongue":0.8, "blush":0.59},
+  "angry": {"brow_l":1, "brow_r":1, "brow_tilt_l":1, "brow_tilt_r":1, "brow_height_l":0.34, "brow_height_r":0.34, "frown":1, "puff":1, "jaw_open":0, "blush":0.96, "look_y":0.98},
+  "disdain": {"pout":1, "blink_l":0.56, "blink_r":0.55, "eye_smile":0.58, "brow_l":1, "brow_r":1, "brow_height_l":0, "brow_height_r":0.06, "look_x":0, "look_y":0.74, "frown":0.91, "smirk":1, "jaw_open":0, "puff":0.29},
+  "speechless": {"stress":1, "blink_l":1, "blink_r":1, "eye_smile":0.5, "jaw_open":0, "smile":0, "frown":0.83},
+
+  "_portraits": {
+    "default":["中性",0,0,0], "laugh":["大笑",-6,-3,0], "squeeze":["开心",2,4,-2], "wink":["调皮",-1,-10,6], "stars":["星星眼",-5,4,1],
+    "bashful":["害羞",9,-8,-14], "love":["心动",-3,8,-4], "proud":["得意",-11,-4,14], "sly":["坏笑",6,5,-11], "sleepy":["困倦",9,13,-4],
+    "surprise":["惊讶",-2,0,0], "omg":["OMG",-10,-7,5], "puzzled":["疑惑",1,-14,-6], "awkward":["尴尬",4,6,7], "dizzy":["晕乎",-4,12,-3],
+    "please":["求求了",6,5,-3], "bawl":["大哭",-8,0,0], "angry":["生气",6,0,0], "disdain":["不屑",-6,-7,14], "speechless":["无语",6,3,0]
+  }
+}

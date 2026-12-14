@@ -1,0 +1,23 @@
+{
+  "name": "cha-viewer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node tests/looks.mjs && node tests/belly.mjs && node tests/arms.mjs && node tests/framing.mjs && node tests/clearance.mjs"
+  },
+  "dependencies": {
+    "fflate": "0.8.2",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10",
+    "meshoptimizer": "0.24.0",
+    "three-mesh-bvh": "0.9.5"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}

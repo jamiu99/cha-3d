@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# tools/bl [file.blend] script.py [-- arguments...]
+# BLENDER can be a native executable or a Windows executable on WSL.
+set -euo pipefail
+if [[ -z ${BLENDER:-} ]]; then
+  BLENDER=blender
+  if ! command -v blender >/dev/null && command -v wslpath >/dev/null; then
+    BLENDER=blender.exe
+    if ! command -v blender.exe >/dev/null; then
+      while IFS= read -r drive; do
+        for candidate in "$drive"/APP/Blender/blender.exe "$drive"/Program\ Files/Blender\ Foundation/Blender*/blender.exe; do
+          if [[ -x $candidate ]]; then BLENDER=$candidate; break 2; fi
+        done
+      done < <(findmnt -rn -t 9p,drvfs -o TARGET)
+    fi
+  fi
+fi
+if ! command -v "$BLENDER" >/dev/null; then
+  echo 'Set BLENDER to the Blender executable.' >&2; exit 127
+fi
+convert() {
+  if [[ $BLENDER == *.[eE][xX][eE] && $1 == /* ]]; then wslpath -w "$1"
+  else printf '%s' "$1"; fi
+}
+input() { if [[ $1 == /* ]]; then convert "$1"; else convert "$PWD/$1"; fi; }
+args=(-b --disable-autoexec --python-exit-code 1)
+if [[ ${1:-} == *.blend ]]; then args+=("$(input "$1")"); shift; else args+=(--factory-startup); fi
+[[ ${1:-} == *.py ]] || { echo 'usage: tools/bl [file.blend] script.py [-- arguments...]' >&2; exit 2; }
+args+=(-P "$(input "$1")"); shift
+if [[ $# -gt 0 ]]; then
+  [[ $1 == -- ]] || { echo 'Separate script arguments with --' >&2; exit 2; }
+  args+=(--); shift
+  for a in "$@"; do args+=("$(convert "$a")"); done
+fi
+exec "$BLENDER" "${args[@]}" 2>&1

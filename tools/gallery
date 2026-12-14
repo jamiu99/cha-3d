@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Reproduce the turntable, macro, portraits and poses in one finish.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+case ${1:-} in vinyl|fur) look=$1;; *) echo 'usage: tools/gallery vinyl|fur' >&2; exit 2;; esac
+for job in render_a:all render_b:expressions range:range; do
+  tools/bl models/cha.blend "src/${job%:*}.py" -- "$look" "${job#*:}"
+done
+uv run --no-project --with pillow python src/assemble.py "$look"
+for group in expressions range; do
+  uv run --no-project --with pillow python src/grid.py "$look" "$group"
+done

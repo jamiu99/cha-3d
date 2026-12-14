@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# tools/sticker vinyl static 01 03 19 ; tools/sticker fur motion 16
+set -euo pipefail
+cd "$(dirname "$0")/.."
+case ${1:-} in vinyl|fur) ;; *) echo 'usage: tools/sticker vinyl|fur static|anim|proof|motion [numbers...]' >&2; exit 2;; esac
+case ${2:-} in
+  static|anim) post=publish;;
+  motion) post=encode;;
+  proof) post=contact;;
+  *) echo 'choose static, anim, proof or motion' >&2; exit 2;;
+esac
+tools/bl models/cha.blend src/shoot.py -- "$@"
+if [[ $post == contact ]]; then set -- "$1" "$2"; fi
+uv run --no-project --with pillow python "src/$post.py" "$@"
